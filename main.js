@@ -6,11 +6,16 @@ require('@electron/remote/main').initialize()
 app.commandLine.appendSwitch ("disable-http-cache");
 // For debugging PDF template
 // Dev Process start action
-var templateDev = true
+var templateDev = false
+let devStatus = false
 
-let devStatus = true
-if (devStatus.length > 2){
-	templateDev = true
+// Check for test arg
+if (process.argv.length > 2) {
+	var option = process.argv[2]
+	if (option == "--dev_mode") {
+		templateDev = true
+		devStatus = true
+	}
 }
 
 const createWindow = () => {
@@ -42,7 +47,9 @@ const createWindow = () => {
 	}
 
 	// Open the DevTools.
-	mainWindow.webContents.openDevTools()
+	if (devStatus) {
+		mainWindow.webContents.openDevTools()
+	}
 }
 
 // This method will be called when Electron has finished

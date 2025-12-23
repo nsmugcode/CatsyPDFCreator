@@ -4,7 +4,7 @@
   "description": "PDF Creator",
   "main": "main.js",
   "scripts": {
-    "test": "electron . -dev_mode",
+    "test": "electron . --dev_mode",
     "start": "electron ."
   },
   "author": "FMS",

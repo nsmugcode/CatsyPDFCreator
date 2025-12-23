@@ -1,6 +1,6 @@
-.\DS_Store
 node_modules/
 dist/
 sample_data/
 templates/
 js/catsy.config.js
+.DS_Store

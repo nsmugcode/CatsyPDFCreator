@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+		<meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+		<title>Catsy PDF Generator</title>
+		<link rel="stylesheet" href="./css/bootstrap.min.css">
+		<link rel="stylesheet" href="./css/index.css">
+		<script type="text/javascript" src="./node_modules/jquery/dist/jquery.js"></script>
+	</head>
+	<body>
+		<br>
+		<div class="container-fluid">
+			<div class="jumbotron">
+				<div class="media">
+					<div class="media-body">
+						<h1 class="mt-0">PDF Generator</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-6">
+					<h2>SKU List</h2>
+					<textarea id="sku-gen-list" class="form-control" aria-label="With textarea" rows="15"></textarea>
+					<br>
+					<button class="btn btn-success" id="create-pdfs">Create PDFs</button>
+				</div>
+				<div class="col-6">
+					<h2>Settings</h2>
+					<form>
+						<div class="form-group">
+							<label for="pdf-template-selector">Template</label>
+							<select class="form-control" id="pdf-template-selector">
+								<option value="pdf-template-2026.html">2026 Template</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<input type="checkbox" id="internal-content-flag" aria-label="Load Internal Content"></input>
+							<label for="internal-content-flag">Load Internal Content?</label>
+						</div>
+						<div class="form-group">
+							<label for="pdf-output-name">Output File name</label><br>
+							<input class="form-control" type="text" id="pdf-output-name" aria-label="PDF Output Name" value="Spec Sheet"></input>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col">
+					<h3 id="completed-status-text" class="hide">All PDFs Exported!</h3>
+					<div class="progress hide" id="progress-container">
+						<div class="progress-bar" id="progress-amount" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col">
+					<span class="footer-elements">
+						<p class="footer-info" id="view-pdf-template">Inspect PDF HTML Template</p>
+						<p class="footer-spacer">|</p>
+						<p class="footer-info" id="app-version-info"></p></span>
+				</div>
+			</div>
+		</div>
+		<script src="./js/index.js"></script>
+		<script src="./js/bootstrap.js"></script>
+	</body>
+</html> 

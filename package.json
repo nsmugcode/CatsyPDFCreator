@@ -1,0 +1,46 @@
+{
+  "name": "pdfcreator_electronjs",
+  "version": "2.0.0",
+  "description": "PDF Creator",
+  "main": "main.js",
+  "scripts": {
+    "test": "electron . -dev_mode",
+    "start": "electron ."
+  },
+  "author": "FMS",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^24.13.3",
+    "electron-builder-squirrel-windows": "^25.0.0-alpha.7",
+    "electron-squirrel-startup": "^1.0.0"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.2",
+    "jquery": "3.7.1",
+    "node-xlsx": "^0.24.0"
+  },
+  "build": {
+    "appId": "com.nsmug.catsy-pdf-creator",
+    "productName": "Catsy PDF Creator",
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ]
+    }
+  }
+}
